@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>隔了十年的两封语音信 · 燕郊小王 — 听见逻辑 InsightCast</title>
+  <meta name="description" content="同一套燕郊的房子，同一个声音：26 岁刚拿到毛坯房钥匙的傍晚，与 36 岁在同一个阳台听完旧录音的深夜。" />
+  <meta name="theme-color" content="#F5F6FA" id="meta-theme-color" />
+  <script>
+    (function () {
+      var t = localStorage.getItem('insightcast-theme') === 'dark' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.style.backgroundColor = t === 'dark' ? '#08090D' : '#F5F6FA';
+      var m = document.getElementById('meta-theme-color');
+      if (m) m.setAttribute('content', t === 'dark' ? '#08090D' : '#F5F6FA');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=9" />
+  <style>
+    .letters-wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 26px 20px 64px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .letters-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .letters-hero {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 28px;
+    }
+
+    .letters-hero .section-eyebrow {
+      margin-bottom: 8px;
+    }
+
+    .letters-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 4vw, 36px);
+      line-height: 1.24;
+      letter-spacing: -0.03em;
+      margin: 0 0 10px;
+      font-weight: 700;
+      background: var(--grad-title);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .letters-hero p {
+      margin: 0 0 20px;
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      line-height: 1.7;
+    }
+
+    .letters-hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 24px;
+      border-radius: var(--radius-pill);
+      background: var(--grad-prism);
+      color: #FFFFFF;
+      font-size: 14.5px;
+      font-weight: 600;
+      box-shadow: 0 12px 28px -8px rgba(109, 40, 217, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+
+    .letters-hero-cta:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .letters-hero-cta:active { transform: scale(0.98); }
+
+    .time-bridge-banner {
+      max-width: 460px;
+      margin: 0 auto 20px;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(124, 58, 237, 0.28);
+      animation: fadeUp 0.28s ease;
+    }
+
+    .letters-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+
+    .letter-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 22px 22px 20px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      transition: border-color 0.24s ease, box-shadow 0.24s ease, opacity 0.24s ease;
+    }
+
+    .letter-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      opacity: 0.85;
+    }
+
+    .letter-card.era-2016::before {
+      background: linear-gradient(90deg, #F59E0B 0%, #FB7185 100%);
+    }
+
+    .letter-card.era-2026::before {
+      background: linear-gradient(90deg, #2563EB 0%, #7C3AED 100%);
+    }
+
+    .letter-card.is-playing {
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .letter-card.era-2016.is-playing {
+      border-color: rgba(245, 158, 11, 0.55);
+    }
+
+    .letter-card.era-2026.is-playing {
+      border-color: rgba(99, 102, 241, 0.58);
+    }
+
+    .letter-card.is-dimmed {
+      opacity: 0.62;
+    }
+
+    .letter-card:hover { opacity: 1; }
+
+    .letter-stamp-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .letter-postmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 11.8px;
+      font-weight: 700;
+    }
+
+    .era-2016 .letter-postmark {
+      background: rgba(245, 158, 11, 0.12);
+      color: #D97706;
+    }
+
+    [data-theme="dark"] .era-2016 .letter-postmark { color: #FBBF24; }
+
+    .era-2026 .letter-postmark {
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    .letter-age {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .letter-card h2 {
+      font-family: var(--font-display);
+      font-size: 18.5px;
+      line-height: 1.34;
+      letter-spacing: -0.02em;
+      margin: 0 0 6px;
+      font-weight: 700;
+    }
+
+    .letter-desc {
+      margin: 0 0 16px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.58;
+    }
+
+    /* Voice Memo Audio Bar */
+    .memo-player {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .memo-play-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .era-2016 .memo-play-btn {
+      background: linear-gradient(135deg, #F59E0B 0%, #E11D48 100%);
+      box-shadow: 0 8px 18px -6px rgba(245, 158, 11, 0.52);
+    }
+
+    .era-2026 .memo-play-btn {
+      background: linear-gradient(135deg, #2563EB 0%, #7C3AED 100%);
+      box-shadow: 0 8px 18px -6px rgba(37, 99, 235, 0.52);
+    }
+
+    .memo-play-btn:active { transform: scale(0.94); }
+    .memo-play-btn .icon-pause { display: none; }
+    .memo-play-btn.playing .icon-play { display: none; }
+    .memo-play-btn.playing .icon-pause { display: block; }
+
+    .memo-track-col { min-width: 0; }
+
+    .memo-wave-row {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 24px;
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+
+    .memo-bar {
+      flex: 1;
+      border-radius: 99px;
+      background: var(--border-strong);
+      transition: background 0.12s ease, transform 0.18s ease;
+    }
+
+    .era-2016 .memo-bar.filled { background: #F59E0B; }
+    .era-2026 .memo-bar.filled { background: var(--sage); }
+
+    .memo-time-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Cinema Synced Transcript */
+    .letter-transcript {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .letter-line {
+      padding: 9px 11px;
+      border-radius: 11px;
+      font-size: 14px;
+      line-height: 1.72;
+      color: var(--ink-secondary);
+      border-left: 2.5px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .letter-line:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    .letter-line.spoken {
+      color: var(--ink-secondary);
+      opacity: 0.72;
+    }
+
+    .letter-line.active {
+      color: var(--ink);
+      font-weight: 500;
+      background: var(--surface-subtle);
+      opacity: 1;
+    }
+
+    .era-2016 .letter-line.active {
+      border-left-color: #F59E0B;
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .era-2026 .letter-line.active {
+      border-left-color: var(--sage);
+      background: var(--sage-soft);
+    }
+
+    .letters-footer-card {
+      margin-top: 22px;
+      padding: 18px 22px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .letters-footer-copy strong {
+      display: block;
+      font-size: 14.5px;
+      margin-bottom: 2px;
+    }
+
+    .letters-footer-copy span {
+      font-size: 12.8px;
+      color: var(--ink-secondary);
+    }
+
+    .letters-footer-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 780px) {
+      .letters-wrap { padding: 16px 14px 48px; }
+      .letters-hero { margin-bottom: 20px; }
+      .letters-hero p { font-size: 13.5px; }
+      .letters-grid { grid-template-columns: 1fr; gap: 14px; }
+      .letter-card { padding: 18px 16px; border-radius: 18px; }
+      .letter-card h2 { font-size: 17px; }
+      .letter-line { font-size: 13.8px; padding: 8px 10px; }
+      .letters-footer-card { padding: 16px; }
+      .letters-footer-links { width: 100%; }
+      .letters-footer-links a { flex: 1; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="orb orb-violet"></div>
+    <div class="orb orb-blue"></div>
+    <div class="orb orb-crimson"></div>
+    <div class="orb orb-obsidian"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+            <defs>
+              <linearGradient id="brand-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#181826"/>
+                <stop offset="38%" stop-color="#6D28D9"/>
+                <stop offset="72%" stop-color="#2563EB"/>
+                <stop offset="100%" stop-color="#E11D48"/>
+              </linearGradient>
+            </defs>
+            <rect width="32" height="32" rx="9" fill="url(#brand-grad)"/>
+            <path d="M8 16h2.2M12.3 11.2v9.6M16 8.5v15M19.7 11.8v8.4M23.4 14.2v3.6" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>听见逻辑</strong>
+          <small>InsightCast</small>
+        </span>
+      </a>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-switch-btn" type="button" aria-label="切换日间与夜间模式">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="theme-label-light">夜间</span>
+          <span class="theme-label-dark">日间</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="letters-wrap">
+    <div class="letters-topbar">
+      <a class="back-btn" href="./?ep=ep02-wealth-freedom-overview">← 回到 EP.02 全景地图</a>
+      <span class="letter-age">实验样片 · 60 秒语音信</span>
+    </div>
+
+    <section class="letters-hero">
+      <div class="section-eyebrow">VOICE LETTERS · 换个人声听一遍</div>
+      <h1>隔了十年的两封语音信</h1>
+      <p>
+        原书第 50 篇《小王在燕郊的房子》。同一个人的声音，相隔十年站在同一个阳台：
+        左边是 26 岁刚拿到毛坯房钥匙的傍晚，右边是 36 岁翻出旧录音的深夜。
+      </p>
+      <button type="button" class="letters-hero-cta" id="btn-play-both">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M7.5 5.25a1 1 0 0 1 1.5-.86l10.5 6.75a1 1 0 0 1 0 1.72L9 19.61a1 1 0 0 1-1.5-.86V5.25Z"/></svg>
+        <span id="btn-play-both-text">戴上耳机 · 连听他的十年</span>
+      </button>
+    </section>
+
+    <div class="time-bridge-banner hidden" id="time-bridge-banner">
+      — 十年过去了 · 2016 → 2026，正在打开十年后的回信 —
+    </div>
+
+    <section class="letters-grid" id="letters-grid">
+      <div class="loading-state">正在拆开语音信…</div>
+    </section>
+
+    <section class="letters-footer-card">
+      <div class="letters-footer-copy">
+        <strong>听完小王的两封信，再回头听小桑和布拿拿的复盘</strong>
+        <span>真实数据里，燕郊从 2017 高点累跌 50%–65%，当年加杠杆上车者首付普遍亏空。</span>
+      </div>
+      <div class="letters-footer-links">
+        <a class="btn-secondary-link" href="./?ep=ep02-wealth-freedom-overview">EP.02 全景地图 →</a>
+        <a class="btn-secondary-link" href="./?ep=ep04-wealth-freedom-lifestyle">EP.04 生活革命篇 →</a>
+      </div>
+    </section>
+  </main>
+
+  <audio id="letter-audio" preload="auto" playsinline></audio>
+
+  <script>
+    (() => {
+      const themeToggle = document.getElementById('theme-toggle');
+      const applyTheme = (t) => {
+        const isDark = t === 'dark';
+        const bg = isDark ? '#08090D' : '#F5F6FA';
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.style.backgroundColor = bg;
+        document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+        document.body.style.backgroundColor = bg;
+        const m = document.getElementById('meta-theme-color');
+        if (m) m.setAttribute('content', bg);
+      };
+      themeToggle.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        localStorage.setItem('insightcast-theme', next);
+      });
+
+      const audio = document.getElementById('letter-audio');
+      const grid = document.getElementById('letters-grid');
+      const btnBoth = document.getElementById('btn-play-both');
+      const btnBothText = document.getElementById('btn-play-both-text');
+      const bridgeBanner = document.getElementById('time-bridge-banner');
+
+      const WAVE_PATTERN = [28, 46, 72, 54, 88, 62, 40, 76, 92, 58, 44, 82, 66, 36, 70, 96, 64, 48, 80, 56, 38, 74, 86, 52, 42, 68, 50, 32];
+
+      let letters = [];
+      let activeId = null;
+      let chainTo2026 = false;
+      let bridgeTimer = null;
+
+      function fmt(sec) {
+        if (!Number.isFinite(sec) || sec < 0) return '00:00';
+        const s = Math.floor(sec);
+        return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+      }
+
+      function esc(str) {
+        return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function renderCards() {
+        grid.innerHTML = letters.map((lt) => {
+          const bars = WAVE_PATTERN.map((h, i) => `<span class="memo-bar" data-bar-idx="${i}" style="height:${h}%"></span>`).join('');
+          const lines = lt.lines.map((ln, idx) => `<div class="letter-line" data-letter="${lt.id}" data-line-idx="${idx}" data-start="${ln.start_ms}">${esc(ln.text)}</div>`).join('');
+          return `
+            <article class="letter-card era-${lt.year}" id="card-${lt.id}" data-card="${lt.id}">
+              <div class="letter-stamp-row">
+                <span class="letter-postmark">${esc(lt.date_label)}</span>
+                <span class="letter-age">${esc(lt.age_label)}</span>
+              </div>
+              <h2>${esc(lt.title)}</h2>
+              <p class="letter-desc">${esc(lt.subtitle)}</p>
+
+              <div class="memo-player">
+                <button type="button" class="memo-play-btn" data-play-letter="${lt.id}" aria-label="播放或暂停 ${esc(lt.year)} 语音信">
+                  <svg class="icon-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M7.5 5.25a1 1 0 0 1 1.5-.86l10.5 6.75a1 1 0 0 1 0 1.72L9 19.61a1 1 0 0 1-1.5-.86V5.25Z"/></svg>
+                  <svg class="icon-pause" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>
+                </button>
+                <div class="memo-track-col">
+                  <div class="memo-wave-row" data-wave-letter="${lt.id}">${bars}</div>
+                  <div class="memo-time-row">
+                    <span data-curr="${lt.id}">00:00</span>
+                    <span>${fmt(lt.duration_sec)}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="letter-transcript">${lines}</div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function syncVisuals() {
+        const isPlaying = !audio.paused && Boolean(activeId);
+        letters.forEach((lt) => {
+          const card = document.getElementById(`card-${lt.id}`);
+          const playBtn = card.querySelector('.memo-play-btn');
+          const currEl = card.querySelector(`[data-curr="${lt.id}"]`);
+          const isThis = activeId === lt.id;
+
+          card.classList.toggle('is-playing', isThis && isPlaying);
+          card.classList.toggle('is-dimmed', Boolean(activeId) && !isThis && isPlaying);
+          playBtn.classList.toggle('playing', isThis && isPlaying);
+
+          const currSec = isThis ? (audio.currentTime || 0) : 0;
+          const dur = isThis && Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : lt.duration_sec;
+          const ratio = dur > 0 ? Math.min(1, Math.max(0, currSec / dur)) : 0;
+
+          if (currEl) currEl.textContent = fmt(currSec);
+
+          const bars = card.querySelectorAll('.memo-bar');
+          const filledCount = Math.round(ratio * bars.length);
+          bars.forEach((b, i) => b.classList.toggle('filled', isThis && i < filledCount));
+
+          const ms = currSec * 1000;
+          const lineEls = card.querySelectorAll('.letter-line');
+          lineEls.forEach((el, idx) => {
+            const ln = lt.lines[idx];
+            const isAct = isThis && ms >= ln.start_ms - 80 && ms <= ln.end_ms + 320;
+            const isSpoken = isThis && ms > ln.end_ms + 320;
+            el.classList.toggle('active', isAct);
+            el.classList.toggle('spoken', isSpoken);
+          });
+        });
+
+        if (isPlaying) {
+          const currLt = letters.find((x) => x.id === activeId);
+          btnBothText.textContent = `正在收听 ${currLt?.year || ''} 年的小王 · 暂停`;
+        } else {
+          btnBothText.textContent = '戴上耳机 · 连听他的十年';
+        }
+      }
+
+      function playLetter(id, seekSec = 0, autoChain = false) {
+        clearTimeout(bridgeTimer);
+        bridgeBanner.classList.add('hidden');
+        const lt = letters.find((x) => x.id === id);
+        if (!lt) return;
+        chainTo2026 = autoChain && id === 'xiaowang_2016';
+
+        const isSame = activeId === id;
+        if (!isSame) {
+          activeId = id;
+          audio.src = lt.audio_url;
+        }
+        const go = () => {
+          audio.currentTime = Math.max(0, seekSec);
+          audio.play().catch(() => {});
+          syncVisuals();
+        };
+        if (seekSec > 0 && audio.readyState < 1) {
+          audio.addEventListener('loadedmetadata', go, { once: true });
+          audio.load();
+        } else {
+          go();
+        }
+      }
+
+      grid.addEventListener('click', (e) => {
+        const playBtn = e.target.closest('[data-play-letter]');
+        if (playBtn) {
+          const id = playBtn.dataset.playLetter;
+          if (activeId === id) {
+            if (audio.paused) audio.play().catch(() => {});
+            else audio.pause();
+            syncVisuals();
+          } else {
+            playLetter(id, 0, id === 'xiaowang_2016');
+          }
+          return;
+        }
+
+        const wave = e.target.closest('[data-wave-letter]');
+        if (wave) {
+          const id = wave.dataset.waveLetter;
+          const lt = letters.find((x) => x.id === id);
+          if (!lt) return;
+          const rect = wave.getBoundingClientRect();
+          const pct = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+          playLetter(id, pct * lt.duration_sec, id === 'xiaowang_2016');
+          return;
+        }
+
+        const lineEl = e.target.closest('.letter-line');
+        if (lineEl) {
+          const id = lineEl.dataset.letter;
+          const sec = Number(lineEl.dataset.start || 0) / 1000;
+          playLetter(id, sec, id === 'xiaowang_2016');
+        }
+      });
+
+      btnBoth.addEventListener('click', () => {
+        if (activeId && !audio.paused) {
+          audio.pause();
+          syncVisuals();
+        } else if (activeId && audio.paused && audio.currentTime > 0 && !audio.ended) {
+          audio.play().catch(() => {});
+          syncVisuals();
+        } else {
+          playLetter('xiaowang_2016', 0, true);
+        }
+      });
+
+      audio.addEventListener('timeupdate', syncVisuals);
+      audio.addEventListener('play', syncVisuals);
+      audio.addEventListener('pause', syncVisuals);
+      audio.addEventListener('ended', () => {
+        if (activeId === 'xiaowang_2016' && chainTo2026) {
+          bridgeBanner.classList.remove('hidden');
+          const card2026 = document.getElementById('card-xiaowang_2026');
+          if (card2026 && window.innerWidth <= 780) {
+            card2026.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          bridgeTimer = setTimeout(() => {
+            playLetter('xiaowang_2026', 0, false);
+          }, 1200);
+        } else {
+          syncVisuals();
+        }
+      });
+
+      fetch('./assets/letters/xiaowang_letters.json?v=1')
+        .then((r) => r.json())
+        .then((data) => {
+          letters = data.letters || [];
+          renderCards();
+          syncVisuals();
+        })
+        .catch(() => {
+          grid.innerHTML = '<div class="loading-state">语音信正在合成中，请稍等几秒后刷新页面…</div>';
+        });
+    })();
+  </script>
+</body>
+</html>

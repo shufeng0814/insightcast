@@ -1,0 +1,9 @@
+work/
+__pycache__/
+*.pyc
+_tts_tmp/
+_tts_tmp_*/
+.venv/
+.DS_Store
+.env
+.env.*
