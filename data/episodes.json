@@ -5,6 +5,20 @@
   },
   "episodes": [
     {
+      "slug": "ep16-intimate-relationships",
+      "issue_no": "EP.16",
+      "type": "book",
+      "type_label": "经典精读 · 关系手术刀",
+      "date": "2026-11-30",
+      "author": "罗兰·米勒（第6版 · 570页全书精读）",
+      "title": "撕掉恋爱滤镜的 570 页手术刀：罗兰·米勒《亲密关系》（第6版）14 章硬核精读",
+      "takeaway": "你以为找到了灵魂伴侣，麻省理工的门牌号先泼了盆冷水。隔四间房、约27米，成密友的比例从41%跌到10%。汇总24,483人的研究里，识谎准确率只有54%，熟到同床也别给自己发测谎证。真正该看的是5:1的正负账本、离开后的退路，以及烟花熄了，你还愿不愿意和这个人吃顿路边摊。",
+      "cover": "./episodes/ep16-intimate-relationships/cover.jpg",
+      "podcast_duration": "17:00",
+      "podcast_mode": "10 分毒舌 · 关系手术刀",
+      "density": "14章全量OCR · 50+实证"
+    },
+    {
       "slug": "ep15-evolutionary-psychology",
       "issue_no": "EP.15",
       "type": "book",
