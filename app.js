@@ -1811,7 +1811,7 @@
             </div>
             <div class="diag-item">
               <span class="diag-label">制作形式</span>
-              <span class="diag-value">${escHtml(ep.podcast_duration)} 双人播客 · ${escHtml(ep.podcast_mode)}</span>
+              <span class="diag-value">${escHtml(ep.podcast_duration)} ${/单人/.test(ep.podcast_mode || '') ? escHtml(ep.podcast_mode) : `双人播客 · ${escHtml(ep.podcast_mode)}`}</span>
             </div>
             <div class="diag-item">
               <span class="diag-label">讲法亮点</span>
